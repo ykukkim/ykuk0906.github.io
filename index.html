@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yong Kuk Kim — Computational Biomechanics Researcher</title>
+<style>
+  :root{
+    --bg:#ffffff;
+    --surface:#f7f9fc;
+    --surface-2:#eef2f7;
+    --border:#e2e8f0;
+    --text:#1a2230;
+    --muted:#55637a;
+    --faint:#8a97a8;
+    --accent:#2563eb;
+    --accent-soft:#eaf1ff;
+    --accent-2:#0d9488;
+    --accent-2-soft:#e6f6f3;
+    --radius:14px;
+    --maxw:920px;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:var(--font);
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+
+  /* NAV */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(12px);
+    background:rgba(255,255,255,.82);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-inner{
+    max-width:var(--maxw);margin:0 auto;padding:14px 24px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .brand{font-weight:700;letter-spacing:.2px;font-size:15px;}
+  .brand span{color:var(--accent);}
+  .nav-links{display:flex;gap:26px;font-size:14px;}
+  .nav-links a{color:var(--muted);font-weight:500;}
+  .nav-links a:hover{color:var(--text);text-decoration:none;}
+
+  /* HERO */
+  .hero{
+    max-width:var(--maxw);margin:0 auto;padding:70px 24px 40px;
+    display:flex;gap:40px;align-items:center;flex-wrap:wrap;
+  }
+  .hero-text{flex:1;min-width:280px;}
+  .eyebrow{
+    display:inline-block;font-size:12.5px;font-weight:600;letter-spacing:1.5px;
+    text-transform:uppercase;color:var(--accent);margin-bottom:14px;
+  }
+  .hero h1{font-size:40px;line-height:1.1;margin:0 0 14px;font-weight:750;letter-spacing:-.5px;}
+  .hero .tagline{font-size:17px;color:var(--muted);max-width:520px;margin-bottom:22px;}
+  .hero .tagline strong{color:var(--text);font-weight:600;}
+  .social{display:flex;gap:12px;flex-wrap:wrap;}
+  .social a{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:9px 15px;border:1px solid var(--border);border-radius:10px;
+    background:var(--bg);color:var(--text);font-size:13.5px;font-weight:500;
+    transition:border-color .15s,box-shadow .15s,transform .15s;
+  }
+  .social a:hover{border-color:var(--accent);box-shadow:0 4px 14px rgba(37,99,235,.12);transform:translateY(-1px);text-decoration:none;}
+  .social svg{width:16px;height:16px;fill:currentColor;}
+  .avatar{
+    width:150px;height:150px;border-radius:50%;flex-shrink:0;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    display:flex;align-items:center;justify-content:center;
+    font-size:48px;font-weight:700;color:#ffffff;
+    box-shadow:0 10px 30px rgba(37,99,235,.22);
+  }
+
+  /* SECTIONS */
+  section{max-width:var(--maxw);margin:0 auto;padding:38px 24px;}
+  .section-title{
+    font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+    color:var(--faint);margin:0 0 22px;display:flex;align-items:center;gap:12px;
+  }
+  .section-title::after{content:"";flex:1;height:1px;background:var(--border);}
+
+  /* ABOUT */
+  .about p{color:var(--muted);margin:0 0 14px;max-width:760px;}
+  .about p strong{color:var(--text);}
+
+  /* SKILLS */
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:6px;}
+  .chip{
+    padding:6px 13px;border-radius:20px;font-size:13px;font-weight:550;
+    background:var(--accent-soft);color:#1d4ed8;border:1px solid #cfe0ff;
+  }
+  .chip.alt{background:var(--accent-2-soft);color:#0f766e;border-color:#bfe8e1;}
+
+  /* CARDS GRID */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media(max-width:680px){.grid{grid-template-columns:1fr;}}
+  .card{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:18px 20px;transition:border-color .15s,box-shadow .15s,transform .15s;
+  }
+  .card:hover{border-color:#c9d6e8;box-shadow:0 6px 18px rgba(26,34,48,.06);transform:translateY(-2px);}
+  .card .role{font-weight:650;font-size:15px;margin-bottom:2px;}
+  .card .org{color:var(--accent);font-size:13.5px;font-weight:550;}
+  .card .meta{color:var(--faint);font-size:12.5px;margin:4px 0 8px;}
+  .card .desc{color:var(--muted);font-size:13.5px;margin:0;}
+
+  /* PUBLICATIONS */
+  .pub{
+    display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--border);
+  }
+  .pub:last-child{border-bottom:none;}
+  .pub .year{
+    flex-shrink:0;width:48px;font-size:13px;font-weight:700;color:var(--accent);
+    padding-top:2px;
+  }
+  .pub .body{flex:1;}
+  .pub .title{font-weight:600;font-size:15px;color:var(--text);margin:0 0 5px;line-height:1.4;}
+  .pub .authors{color:var(--muted);font-size:13px;margin:0 0 3px;}
+  .pub .authors .me{color:var(--text);font-weight:700;}
+  .pub .venue{color:var(--faint);font-size:12.5px;font-style:italic;}
+  .pub .venue a{font-style:normal;font-size:12px;margin-left:8px;}
+  .filter-note{color:var(--faint);font-size:12.5px;margin:-8px 0 18px;}
+  .subhead{
+    font-size:14px;font-weight:700;color:var(--text);margin:26px 0 4px;
+    display:flex;align-items:center;gap:9px;
+  }
+  .subhead:first-of-type{margin-top:6px;}
+  .subhead .count{
+    font-size:11px;font-weight:600;color:var(--accent);background:var(--accent-soft);
+    border:1px solid #cfe0ff;border-radius:20px;padding:1px 9px;
+  }
+
+  /* CONFERENCES / lists */
+  .conf{padding:13px 0;border-bottom:1px solid var(--border);}
+  .conf:last-child{border-bottom:none;}
+  .conf .title{font-size:14px;font-weight:550;color:var(--text);margin:0 0 3px;}
+  .conf .authors{color:var(--muted);font-size:12.5px;}
+  .conf .venue{color:var(--faint);font-size:12.5px;}
+  .conf .me{color:var(--text);font-weight:700;}
+  .tag{
+    display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;
+    padding:2px 7px;border-radius:5px;margin-left:8px;vertical-align:middle;
+  }
+  .tag.oral{background:var(--accent-soft);color:#1d4ed8;}
+  .tag.poster{background:var(--accent-2-soft);color:#0f766e;}
+
+  /* AWARDS */
+  .award-list{list-style:none;padding:0;margin:0;}
+  .award-list li{
+    display:flex;justify-content:space-between;gap:16px;
+    padding:13px 0;border-bottom:1px solid var(--border);
+  }
+  .award-list li:last-child{border-bottom:none;}
+  .award-list .what{font-weight:550;font-size:14.5px;}
+  .award-list .when{color:var(--faint);font-size:13px;flex-shrink:0;}
+
+  /* FOOTER */
+  footer{
+    max-width:var(--maxw);margin:20px auto 0;padding:40px 24px 60px;
+    border-top:1px solid var(--border);
+    text-align:center;color:var(--faint);font-size:13px;
+  }
+  footer a{color:var(--muted);}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand">Yong Kuk <span>Kim</span></div>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#experience">Experience</a>
+      <a href="#awards">Awards</a>
+      <a href="#">CV</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-text">
+    <span class="eyebrow">Dr. Sc. · ETH Zürich</span>
+    <h1>Computational Biomechanics Researcher</h1>
+    <p class="tagline">I build <strong>data-driven methods</strong> that use <strong>wearable sensors and machine learning</strong> to understand how people move — bringing gait and mobility assessment out of the lab and into the real world.</p>
+    <div class="social">
+      <a href="https://www.linkedin.com/in/ykuk0906" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://scholar.google.com/citations?hl=en&user=VvHPuxcAAAAJ" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.84 3.77A8 8 0 0 1 12 9a8 8 0 0 1 7.16 4.27L24 9.5z"/></svg>
+        Google Scholar
+      </a>
+      <a href="mailto:ykuk0906@gmail.com">
+        <svg viewBox="0 0 24 24"><path d="M22 4H2a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h20a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.24-10 6.25L2 8.24V6l10 6.25L22 6z"/></svg>
+        Email
+      </a>
+    </div>
+  </div>
+  <div class="avatar">YK</div>
+</div>
+
+<section id="about" class="about">
+  <h2 class="section-title">About</h2>
+  <p>I recently completed my <strong>Dr. Sc. at ETH Zürich</strong>, in the Laboratory for Movement Biomechanics under Prof. William Taylor and Dr. Navrag Singh. My work centres on computational biomechanics and human movement analysis, with a focus on wearable sensors and machine learning to study gait and functional mobility.</p>
+  <p>During my doctorate I developed <strong>data-driven methods for automated functional assessment</strong>, using inertial sensors to analyse gait dynamics and neuromechanical control — aiming to make mobility assessment scalable and clinically meaningful beyond the traditional lab.</p>
+  <p>Before biomechanics I studied <strong>Electronic and Electrical Engineering at UCL</strong> (BEng 2017, MEng 2018). That background still shapes how I work: combining signal processing, machine learning, and biomechanics to understand human movement. Outside research I enjoy skiing, wake surfing, handstand training, tennis, and travel.</p>
+
+  <div style="margin-top:26px;">
+    <div class="chips">
+      <span class="chip">Python</span>
+      <span class="chip">MATLAB</span>
+      <span class="chip">Deep Learning</span>
+      <span class="chip">Machine Learning</span>
+      <span class="chip">Signal Processing</span>
+      <span class="chip">R</span>
+      <span class="chip">Data Analysis</span>
+      <span class="chip alt">Wearable / IMU Sensing</span>
+      <span class="chip alt">Gait Analysis</span>
+      <span class="chip alt">Biomechanics</span>
+    </div>
+  </div>
+</section>
+
+<section id="research">
+  <h2 class="section-title">Selected Publications</h2>
+  <p class="filter-note">8 peer-reviewed journal articles · full list on <a href="https://scholar.google.com/citations?hl=en&user=VvHPuxcAAAAJ" target="_blank" rel="noopener">Google Scholar</a></p>
+
+  <div class="subhead">First Author <span class="count">3</span></div>
+
+  <div class="pub">
+    <div class="year">2024</div>
+    <div class="body">
+      <p class="title">Leveraging deep learning and wearables for automatically identifying gait events: effects of age and sensor location on gait-event assessment</p>
+      <p class="authors"><span class="me">Y. K. Kim</span>, S. G. S. Pai, J. O. Choi, K. Z. Tan, M. Gwerder, A. Frautschi, W. R. Taylor, N. B. Singh</p>
+      <p class="venue">IEEE Sensors <a href="https://doi.org/10.1109/JSEN.2024.3487018" target="_blank" rel="noopener">DOI ↗</a></p>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="year">2024</div>
+    <div class="body">
+      <p class="title">Adaptive gait responses to varying weight-bearing conditions: inferences from gait dynamics and H-reflex magnitude</p>
+      <p class="authors"><span class="me">Y. K. Kim</span>, M. Gwerder, W. R. Taylor, H. Baur, N. B. Singh</p>
+      <p class="venue">Experimental Physiology <a href="https://doi.org/10.1113/EP091492" target="_blank" rel="noopener">DOI ↗</a></p>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="year">2022</div>
+    <div class="body">
+      <p class="title">A deep-learning approach for automatically detecting gait events based on foot-marker kinematics in children with cerebral palsy — which markers work best for which gait patterns?</p>
+      <p class="authors"><span class="me">Y. K. Kim</span>, R. M. S. Visscher, E. Viehweger, N. B. Singh, W. R. Taylor, F. Vogl</p>
+      <p class="venue">PLOS ONE <a href="https://doi.org/10.1371/journal.pone.0275878" target="_blank" rel="noopener">DOI ↗</a></p>
+    </div>
+  </div>
+
+  <div class="subhead">Co-authored <span class="count">5</span></div>
+
+  <div class="pub">
+    <div class="year">2026</div>
+    <div class="body">
+      <p class="title">Sheep treadmill and real-life walking kinematic analysis using a novel wearable-based method</p>
+      <p class="authors">N. C. Adam, F. Vogl, A. S. Leuthardt, <span class="me">Y. K. Kim</span>, W. R. Taylor, M. S. Daners, M. Weisskopf</p>
+      <p class="venue">Frontiers in Animal Science <a href="https://doi.org/10.3389/fanim.2026.1797216" target="_blank" rel="noopener">DOI ↗</a></p>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="year">2025</div>
+    <div class="body">
+      <p class="title">The effects of weight-bearing manipulations on gait and its underlying neural control mechanisms in toe-walking children</p>
+      <p class="authors">M. Gwerder, R. M. S. Visscher, A. Spescha, S. H. Hosseini Nasab, <span class="me">Y. K. Kim</span>, R. Zibold, R. Brunner, W. R. Taylor, E. Viehweger, N. B. Singh</p>
+      <p class="venue">Frontiers in Human Neuroscience <a href="https://doi.org/10.3389/fnhum.2025.1701454" target="_blank" rel="noopener">DOI ↗</a></p>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="year">2025</div>
+    <div class="body">
+      <p class="title">Probing gait adaptations: the impact of aging on dynamic stability and reflex control mechanisms under varied weight-bearing conditions</p>
+      <p class="authors">M. Gwerder, U. Camenzind, S. Wild, <span class="me">Y. K. Kim</span>, W. R. Taylor, N. B. Singh</p>
+      <p class="venue">European Journal of Applied Physiology <a href="https://doi.org/10.1007/s00421-025-05884-1" target="_blank" rel="noopener">DOI ↗</a></p>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="year">2024</div>
+    <div class="body">
+      <p class="title">Classification of inertial sensor-based gait patterns of orthopaedic conditions using machine learning: a pilot study</p>
+      <p class="authors">C. Dammeyer, C. Nüesch, R. M. S. Visscher, <span class="me">Y. K. Kim</span> et al.</p>
+      <p class="venue">Journal of Orthopaedic Research <a href="https://doi.org/10.1002/jor.25797" target="_blank" rel="noopener">DOI ↗</a></p>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="year">2023</div>
+    <div class="body">
+      <p class="title">How the CYBATHLON competition has advanced assistive technologies</p>
+      <p class="authors">L. Jaeger, R. D. Baptista, C. Basla, P. Capsi-Morales, <span class="me">Y. K. Kim</span>, S. Nakajima, C. Piazza, M. Sommerhalder, L. Tonin, G. Valle, R. Riener, R. Sigrist</p>
+      <p class="venue">Annual Review of Control, Robotics and Autonomous Systems <a href="https://doi.org/10.1146/annurev-control-071822-095355" target="_blank" rel="noopener">DOI ↗</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="conferences">
+  <h2 class="section-title">Peer-Reviewed Conferences</h2>
+
+  <div class="conf">
+    <p class="title">Age group identification using machine learning and IMU: a comparison of sensor placements <span class="tag poster">Poster</span></p>
+    <p class="authors"><span class="me">Y. K. Kim</span>, N. Fehr, F. Fahimi, M. Gwerder, A. Frautschi, W. R. Taylor, N. Singh</p>
+    <p class="venue">ESMAC (European Society for Movement Analysis in Adults and Children), 2023</p>
+  </div>
+
+  <div class="conf">
+    <p class="title">Deep Kinematics: uncovering human biomechanics with IMUs and deep learning — preliminary results <span class="tag oral">Oral</span></p>
+    <p class="authors"><span class="me">Y. K. Kim</span>, M. Kaufmann, A. Häfliger, W. R. Taylor, N. B. Singh</p>
+    <p class="venue">International Society of Biomechanics (ISB), 2023</p>
+  </div>
+
+  <div class="conf">
+    <p class="title">Automated gait-event detection using wearables/IMU for data acquisition and deep learning for placement classification <span class="tag oral">Oral</span></p>
+    <p class="authors"><span class="me">Y. K. Kim</span>, J. O. Choi, S. G. S. Pai, W. R. Taylor, N. B. Singh</p>
+    <p class="venue">International Society of Biomechanics (ISB), 2023</p>
+  </div>
+
+  <div class="conf">
+    <p class="title">Distinguishing healthy subjects from patients with different degenerative diseases based on gait pattern — a machine learning approach</p>
+    <p class="authors">C. Dammeyer, C. Nüesch, R. Visscher, <span class="me">Y. K. Kim</span>, P. Ismailidis, M. Wittauer, K. Stoffel, Y. Acklin, C. Egloff, C. Netzer, A. Mündermann</p>
+    <p class="venue">Gait &amp; Posture, Vol. 100 Suppl. 1, 2023, S74–S75</p>
+  </div>
+
+  <div class="conf">
+    <p class="title">Soleus H-reflex gain under different bodyweight conditions during walking in children, young and older adults</p>
+    <p class="authors">M. Gwerder, U. Camenzind, <span class="me">Y. K. Kim</span>, R. M. S. Visscher, W. R. Taylor, N. B. Singh</p>
+    <p class="venue">Gait &amp; Posture, Vol. 97 Suppl. 1, 2022, S74–S75 <a href="https://doi.org/10.1016/j.gaitpost.2022.07.056" target="_blank" rel="noopener">DOI ↗</a></p>
+  </div>
+
+  <div class="conf">
+    <p class="title">Towards automated gait-event detection using machine learning — what foot markers work best for what gait patterns? <span class="tag oral">Oral</span></p>
+    <p class="authors"><span class="me">Y. K. Kim</span>, R. M. S. Visscher, S. Sansgiri, M. Freslier, R. Brunner, F. Vogl, W. R. Taylor, N. B. Singh</p>
+    <p class="venue">International Society of Biomechanics (ISB), 2021</p>
+  </div>
+
+  <div class="conf">
+    <p class="title">How does modulating load impact the limits of stability during walking? Inferences from simulated body-weight support and load carriage <span class="tag poster">Poster</span></p>
+    <p class="authors"><span class="me">Y. K. Kim</span>, M. Gwerder, D. R. Kumar, W. R. Taylor, N. B. Singh</p>
+    <p class="venue">International Society of Biomechanics (ISB), 2021</p>
+  </div>
+</section>
+
+<section id="experience">
+  <h2 class="section-title">Experience &amp; Service</h2>
+  <div class="grid">
+    <div class="card">
+      <p class="role">Head of Discipline — FES Bike Race</p>
+      <p class="org">CYBATHLON</p>
+      <p class="meta">Sep 2021 – Jan 2025</p>
+      <p class="desc">Defined competition standards for assistive technologies and coordinated international teams and stakeholders across global hubs.</p>
+    </div>
+    <div class="card">
+      <p class="role">Research Assistant</p>
+      <p class="org">ETH Zürich</p>
+      <p class="meta">Oct 2018 – Jun 2019</p>
+      <p class="desc">Investigated neuromuscular control of gait stability using H-reflex measurements under varying weight-bearing conditions.</p>
+    </div>
+    <div class="card">
+      <p class="role">Research Intern</p>
+      <p class="org">Hanyang University</p>
+      <p class="meta">Jul 2018 – Sep 2019</p>
+      <p class="desc">Developed IMU-based algorithms for gait-cycle detection and feature extraction to support biometric gait recognition.</p>
+    </div>
+    <div class="card">
+      <p class="role">Part-time Technology Consultant</p>
+      <p class="org">Samsung Advanced Institute of Technology</p>
+      <p class="meta">Nov 2015 – Nov 2016</p>
+      <p class="desc">Evaluated emerging technologies and patent landscapes, delivering time-critical insights that supported adoption decisions.</p>
+    </div>
+  </div>
+</section>
+
+<section id="awards">
+  <h2 class="section-title">Awards &amp; Invited Talks</h2>
+  <ul class="award-list">
+    <li><span class="what">Invited Talk — FHT @ ETH, Singapore</span><span class="when">Jun 2025</span></li>
+    <li><span class="what">AO Research Opportunity Award</span><span class="when">Nov 2023</span></li>
+    <li><span class="what">Invited Talk — BMRR @ Yonsei Severance Rehabilitation Hospital</span><span class="when">Aug 2021</span></li>
+  </ul>
+</section>
+
+<footer>
+  <p>Yong Kuk Kim · Computational Biomechanics Researcher, Dr. Sc.<br>
+  <a href="mailto:ykuk0906@gmail.com">ykuk0906@gmail.com</a> · <a href="https://www.linkedin.com/in/ykuk0906" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://scholar.google.com/citations?hl=en&user=VvHPuxcAAAAJ" target="_blank" rel="noopener">Google Scholar</a></p>
+</footer>
+
+</body>
+</html>
