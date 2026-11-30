@@ -126,11 +126,21 @@
   .pub-links{display:flex;flex-wrap:wrap;column-gap:.6rem;margin:0 0 1.6rem;font-size:.92rem;}
   .pub-group{font-size:1.35rem;line-height:1.3;margin:1.75rem 0 .75rem;}
   .pub-category{font-size:1rem;line-height:1.4;margin:1.25rem 0 .4rem;}
-  .citation-list{margin:0;padding-left:1.6rem;max-width:85ch;}
-  .citation-list li{font-size:.92rem;line-height:1.55;color:var(--muted);padding:.35rem 0 .4rem .2rem;}
-  .citation-list li::marker{color:var(--faint);}
-  .citation-list strong{color:var(--text);}
-  .citation-list a{overflow-wrap:anywhere;}
+  .pub-list{list-style:none;margin:0;padding:0;}
+  .pub{
+    display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--border);
+  }
+  .pub:last-child{border-bottom:none;}
+  .pub .year{
+    flex-shrink:0;width:48px;font-size:13px;font-weight:700;color:var(--accent);
+    padding-top:2px;
+  }
+  .pub .body{flex:1;min-width:0;}
+  .pub .title{font-weight:600;font-size:15px;color:var(--text);margin:0 0 5px;line-height:1.4;}
+  .pub .authors{color:var(--muted);font-size:13px;margin:0 0 3px;}
+  .pub .authors .me{color:var(--text);font-weight:700;}
+  .pub .venue{color:var(--faint);font-size:12.5px;font-style:italic;}
+  .pub .venue a{font-style:normal;font-size:12px;margin-left:8px;white-space:nowrap;}
   .subhead{
     font-size:14px;font-weight:700;color:var(--text);margin:26px 0 4px;
     display:flex;align-items:center;gap:9px;
@@ -254,48 +264,174 @@
   <p class="pub-links"><a href="ListofPublications.pdf" download="Yong_Kuk_Kim_Publications.pdf">Download publication list (PDF)</a> <span aria-hidden="true">·</span> <a href="https://scholar.google.com/citations?hl=en&amp;user=VvHPuxcAAAAJ" target="_blank" rel="noopener">Google Scholar</a></p>
   <h3 class="pub-group">First-author works</h3>
   <h4 class="pub-category">Peer-reviewed Journal Articles</h4>
-  <ol class="citation-list">
-    <li><strong>Kim YK</strong>, Pai SGS, Choi JO, Tan KZ, Gwerder M, Frautschi A, Taylor WR, Singh NB. Leveraging Deep Learning and Wearables for Automatically Identifying Gait Event: Effects of Age and Location of Sensors on the Assessment of Gait Events. IEEE Sensors Journal. 2025, 25(1), 792–802. <a href="https://doi.org/10.1109/JSEN.2024.3487018">10.1109/JSEN.2024.3487018</a></li>
-    <li><strong>Kim YK</strong>, Gwerder M, Taylor WR, Baur H, Singh NB. Adaptive gait responses to varying weight-bearing conditions: Inferences from gait dynamics and H-reflex magnitude. Experimental Physiology. 2024, 109(5), 754–765. <a href="https://doi.org/10.1113/EP091492">10.1113/EP091492</a></li>
-    <li><strong>Kim YK</strong>, Visscher RMS, Viehweger E, Singh NB, Taylor WR, Vogl. A deep-learning approach for automatically detecting gait-events based on foot-marker kinematics in children with cerebral palsy, which markers work best for which gait patterns? PLOS ONE. 2022, 17(10), e0275878. <a href="https://doi.org/10.1371/journal.pone.0275878">10.1371/journal.pone.0275878</a></li>
-  </ol>
+  <ul class="pub-list" role="list">
+    <li class="pub">
+      <time class="year" datetime="2025">2025</time>
+      <div class="body">
+        <p class="title">Leveraging Deep Learning and Wearables for Automatically Identifying Gait Event: Effects of Age and Location of Sensors on the Assessment of Gait Events</p>
+        <p class="authors"><strong class="me">Y. K. Kim</strong>, S. G. S. Pai, J. O. Choi, K. Z. Tan, M. Gwerder, A. Frautschi, W. R. Taylor, N. B. Singh</p>
+        <p class="venue">IEEE Sensors Journal, 25(1), 792–802 <a href="https://doi.org/10.1109/JSEN.2024.3487018" target="_blank" rel="noopener" aria-label="DOI for Leveraging Deep Learning and Wearables for Automatically Identifying Gait Event: Effects of Age and Location of Sensors on the Assessment of Gait Events">DOI ↗</a></p>
+      </div>
+    </li>
+    <li class="pub">
+      <time class="year" datetime="2024">2024</time>
+      <div class="body">
+        <p class="title">Adaptive gait responses to varying weight-bearing conditions: Inferences from gait dynamics and H-reflex magnitude</p>
+        <p class="authors"><strong class="me">Y. K. Kim</strong>, M. Gwerder, W. R. Taylor, H. Baur, N. B. Singh</p>
+        <p class="venue">Experimental Physiology, 109(5), 754–765 <a href="https://doi.org/10.1113/EP091492" target="_blank" rel="noopener" aria-label="DOI for Adaptive gait responses to varying weight-bearing conditions: Inferences from gait dynamics and H-reflex magnitude">DOI ↗</a></p>
+      </div>
+    </li>
+    <li class="pub">
+      <time class="year" datetime="2022">2022</time>
+      <div class="body">
+        <p class="title">A deep-learning approach for automatically detecting gait-events based on foot-marker kinematics in children with cerebral palsy, which markers work best for which gait patterns?</p>
+        <p class="authors"><strong class="me">Y. K. Kim</strong>, R. M. S. Visscher, E. Viehweger, N. B. Singh, W. R. Taylor, F. Vogl</p>
+        <p class="venue">PLOS ONE, 17(10), e0275878 <a href="https://doi.org/10.1371/journal.pone.0275878" target="_blank" rel="noopener" aria-label="DOI for A deep-learning approach for automatically detecting gait-events based on foot-marker kinematics in children with cerebral palsy, which markers work best for which gait patterns?">DOI ↗</a></p>
+      </div>
+    </li>
+  </ul>
   <h4 class="pub-category">Research Dataset</h4>
-  <ol class="citation-list">
-    <li><strong>Kim YK</strong>, Häfligher A, Tan KZ, Gwerder M, Frautschi A, Taylor W, Singh N, Kaufmann M. IMU Based Human Motion Dataset for Full Body Kinematics Reconstruction. IEEE DataPort. 2026. <a href="https://doi.org/10.21227/myba-rx44">10.21227/myba-rx44</a></li>
-  </ol>
+  <ul class="pub-list" role="list">
+    <li class="pub">
+      <time class="year" datetime="2026">2026</time>
+      <div class="body">
+        <p class="title">IMU Based Human Motion Dataset for Full Body Kinematics Reconstruction</p>
+        <p class="authors"><strong class="me">Y. K. Kim</strong>, A. Häfligher, K. Z. Tan, M. Gwerder, A. Frautschi, W. Taylor, N. Singh, M. Kaufmann</p>
+        <p class="venue">IEEE DataPort <a href="https://doi.org/10.21227/myba-rx44" target="_blank" rel="noopener" aria-label="DOI for IMU Based Human Motion Dataset for Full Body Kinematics Reconstruction">DOI ↗</a></p>
+      </div>
+    </li>
+  </ul>
   <h4 class="pub-category">Preprints</h4>
-  <ol class="citation-list">
-    <li><strong>Kim YK</strong>, Hafliger A, Taylor WR, Tan KZ, Gwerder M, Frautschi A, Singh NB, Kaufmann M. Deep Kinematics: Full Body Gait Reconstruction from Six IMUs with Kinematics Based Regularisation. TechRxiv. 2025. <a href="https://doi.org/10.36227/techrxiv.176591555.56061504/v1">10.36227/techrxiv.176591555.56061504/v1</a></li>
-  </ol>
+  <ul class="pub-list" role="list">
+    <li class="pub">
+      <time class="year" datetime="2025">2025</time>
+      <div class="body">
+        <p class="title">Deep Kinematics: Full Body Gait Reconstruction from Six IMUs with Kinematics Based Regularisation</p>
+        <p class="authors"><strong class="me">Y. K. Kim</strong>, A. Hafliger, W. R. Taylor, K. Z. Tan, M. Gwerder, A. Frautschi, N. B. Singh, M. Kaufmann</p>
+        <p class="venue">TechRxiv <a href="https://doi.org/10.36227/techrxiv.176591555.56061504/v1" target="_blank" rel="noopener" aria-label="DOI for Deep Kinematics: Full Body Gait Reconstruction from Six IMUs with Kinematics Based Regularisation">DOI ↗</a></p>
+      </div>
+    </li>
+  </ul>
   <h4 class="pub-category">Published Conference Abstracts</h4>
-  <ol class="citation-list">
-    <li><strong>Kim YK</strong>, Fehr N, Fahimi F, Gwerder M, Frautschi A, Taylor W, Singh N. Age group identification using machine learning and IMU: A comparison of sensor placements. Gait &amp; Posture. 2023, 106(Suppl. 1), S97–S98. <a href="https://doi.org/10.1016/j.gaitpost.2023.07.122">10.1016/j.gaitpost.2023.07.122</a></li>
-  </ol>
+  <ul class="pub-list" role="list">
+    <li class="pub">
+      <time class="year" datetime="2023">2023</time>
+      <div class="body">
+        <p class="title">Age group identification using machine learning and IMU: A comparison of sensor placements</p>
+        <p class="authors"><strong class="me">Y. K. Kim</strong>, N. Fehr, F. Fahimi, M. Gwerder, A. Frautschi, W. Taylor, N. Singh</p>
+        <p class="venue">Gait &amp; Posture, 106(Suppl. 1), S97–S98 <a href="https://doi.org/10.1016/j.gaitpost.2023.07.122" target="_blank" rel="noopener" aria-label="DOI for Age group identification using machine learning and IMU: A comparison of sensor placements">DOI ↗</a></p>
+      </div>
+    </li>
+  </ul>
   <h4 class="pub-category">Doctoral Thesis</h4>
-  <ol class="citation-list">
-    <li><strong>Kim YK</strong>. Towards automated functional assessment: A framework leveraging sensory input manipulation, wearable sensors, and computational approaches. ETH Zürich. 2025. <a href="https://doi.org/10.3929/ethz-c-000783998">10.3929/ethz-c-000783998</a></li>
-  </ol>
+  <ul class="pub-list" role="list">
+    <li class="pub">
+      <time class="year" datetime="2025">2025</time>
+      <div class="body">
+        <p class="title">Towards automated functional assessment: A framework leveraging sensory input manipulation, wearable sensors, and computational approaches</p>
+        <p class="authors"><strong class="me">Y. K. Kim</strong></p>
+        <p class="venue">ETH Zürich <a href="https://doi.org/10.3929/ethz-c-000783998" target="_blank" rel="noopener" aria-label="DOI for Towards automated functional assessment: A framework leveraging sensory input manipulation, wearable sensors, and computational approaches">DOI ↗</a></p>
+      </div>
+    </li>
+  </ul>
   <h3 class="pub-group">Co-authored works</h3>
   <h4 class="pub-category">Peer-reviewed Journal Articles</h4>
-  <ol class="citation-list">
-    <li>Gwerder M, <strong>Kim YK</strong>, Studer PB, Frautschi A, Taylor WR, Singh NB. Walking with noise: the impact of auditory white noise stimulation on gait dynamics in young and older adults. Frontiers in Bioengineering and Biotechnology. 2026, 14, 1910987. <a href="https://doi.org/10.3389/fbioe.2026.1910987">10.3389/fbioe.2026.1910987</a></li>
-    <li>Adam NC, Vogl F, Leuthardt AS, <strong>Kim YK</strong>, Taylor WR, Schmid Daners M, Weisskopf M. Sheep treadmill and real-life walking kinematic analysis using novel wearable-based method. Frontiers in Animal Science. 2026, 7, 1797216. <a href="https://doi.org/10.3389/fanim.2026.1797216">10.3389/fanim.2026.1797216</a></li>
-    <li>Gwerder M, Visscher RMS, Spescha A, Hosseini Nasab SH, <strong>Kim YK</strong>, Zibold R, Brunner R, Taylor WR, Viehweger E, Singh NB. The effects of weight-bearing manipulations on gait and its underlying neural control mechanisms in toe walking children. Frontiers in Human Neuroscience. 2025, 19, 1701454. <a href="https://doi.org/10.3389/fnhum.2025.1701454">10.3389/fnhum.2025.1701454</a></li>
-    <li>Gwerder M, Camenzind U, Wild S, <strong>Kim YK</strong>, Taylor WR, Singh NB. Probing gait adaptations: The impact of aging on dynamic stability and reflex control mechanisms under varied weight-bearing conditions. European Journal of Applied Physiology. 2025, 125(12), 3753–3767. <a href="https://doi.org/10.1007/s00421-025-05884-1">10.1007/s00421-025-05884-1</a></li>
-    <li>Dammeyer C, Nüesch C, Visscher RMS, <strong>Kim YK</strong>, Ismailidis P, Wittauer M, Stoffel K, Acklin Y, Egloff C, Netzer C, Mündermann A. Classification of inertial sensor-based gait patterns of orthopaedic conditions using machine learning: A pilot study. Journal of Orthopaedic Research. 2024, 42(7), 1463–1472. <a href="https://doi.org/10.1002/jor.25797">10.1002/jor.25797</a></li>
-    <li>Jaeger L, de Souza Baptista R, Basla C, Capsi-Morales P, <strong>Kim YK</strong>, Nakajima S, Piazza C, Sommerhalder M, Tonin L, Valle G, Riener R, Sigrist R. How the CYBATHLON Competition Has Advanced Assistive Technologies. Annual Review of Control, Robotics, and Autonomous Systems. 2023, 6, 447–476. <a href="https://doi.org/10.1146/annurev-control-071822-095355">10.1146/annurev-control-071822-095355</a></li>
-  </ol>
+  <ul class="pub-list" role="list">
+    <li class="pub">
+      <time class="year" datetime="2026">2026</time>
+      <div class="body">
+        <p class="title">Walking with noise: the impact of auditory white noise stimulation on gait dynamics in young and older adults</p>
+        <p class="authors">M. Gwerder, <strong class="me">Y. K. Kim</strong>, P. B. Studer, A. Frautschi, W. R. Taylor, N. B. Singh</p>
+        <p class="venue">Frontiers in Bioengineering and Biotechnology, 14, 1910987 <a href="https://doi.org/10.3389/fbioe.2026.1910987" target="_blank" rel="noopener" aria-label="DOI for Walking with noise: the impact of auditory white noise stimulation on gait dynamics in young and older adults">DOI ↗</a></p>
+      </div>
+    </li>
+    <li class="pub">
+      <time class="year" datetime="2026">2026</time>
+      <div class="body">
+        <p class="title">Sheep treadmill and real-life walking kinematic analysis using novel wearable-based method</p>
+        <p class="authors">N. C. Adam, F. Vogl, A. S. Leuthardt, <strong class="me">Y. K. Kim</strong>, W. R. Taylor, M. Schmid Daners, M. Weisskopf</p>
+        <p class="venue">Frontiers in Animal Science, 7, 1797216 <a href="https://doi.org/10.3389/fanim.2026.1797216" target="_blank" rel="noopener" aria-label="DOI for Sheep treadmill and real-life walking kinematic analysis using novel wearable-based method">DOI ↗</a></p>
+      </div>
+    </li>
+    <li class="pub">
+      <time class="year" datetime="2025">2025</time>
+      <div class="body">
+        <p class="title">The effects of weight-bearing manipulations on gait and its underlying neural control mechanisms in toe walking children</p>
+        <p class="authors">M. Gwerder, R. M. S. Visscher, A. Spescha, S. H. Hosseini Nasab, <strong class="me">Y. K. Kim</strong>, R. Zibold, R. Brunner, W. R. Taylor, E. Viehweger, N. B. Singh</p>
+        <p class="venue">Frontiers in Human Neuroscience, 19, 1701454 <a href="https://doi.org/10.3389/fnhum.2025.1701454" target="_blank" rel="noopener" aria-label="DOI for The effects of weight-bearing manipulations on gait and its underlying neural control mechanisms in toe walking children">DOI ↗</a></p>
+      </div>
+    </li>
+    <li class="pub">
+      <time class="year" datetime="2025">2025</time>
+      <div class="body">
+        <p class="title">Probing gait adaptations: The impact of aging on dynamic stability and reflex control mechanisms under varied weight-bearing conditions</p>
+        <p class="authors">M. Gwerder, U. Camenzind, S. Wild, <strong class="me">Y. K. Kim</strong>, W. R. Taylor, N. B. Singh</p>
+        <p class="venue">European Journal of Applied Physiology, 125(12), 3753–3767 <a href="https://doi.org/10.1007/s00421-025-05884-1" target="_blank" rel="noopener" aria-label="DOI for Probing gait adaptations: The impact of aging on dynamic stability and reflex control mechanisms under varied weight-bearing conditions">DOI ↗</a></p>
+      </div>
+    </li>
+    <li class="pub">
+      <time class="year" datetime="2024">2024</time>
+      <div class="body">
+        <p class="title">Classification of inertial sensor-based gait patterns of orthopaedic conditions using machine learning: A pilot study</p>
+        <p class="authors">C. Dammeyer, C. Nüesch, R. M. S. Visscher, <strong class="me">Y. K. Kim</strong>, P. Ismailidis, M. Wittauer, K. Stoffel, Y. Acklin, C. Egloff, C. Netzer, A. Mündermann</p>
+        <p class="venue">Journal of Orthopaedic Research, 42(7), 1463–1472 <a href="https://doi.org/10.1002/jor.25797" target="_blank" rel="noopener" aria-label="DOI for Classification of inertial sensor-based gait patterns of orthopaedic conditions using machine learning: A pilot study">DOI ↗</a></p>
+      </div>
+    </li>
+    <li class="pub">
+      <time class="year" datetime="2023">2023</time>
+      <div class="body">
+        <p class="title">How the CYBATHLON Competition Has Advanced Assistive Technologies</p>
+        <p class="authors">L. Jaeger, R. de Souza Baptista, C. Basla, P. Capsi-Morales, <strong class="me">Y. K. Kim</strong>, S. Nakajima, C. Piazza, M. Sommerhalder, L. Tonin, G. Valle, R. Riener, R. Sigrist</p>
+        <p class="venue">Annual Review of Control, Robotics, and Autonomous Systems, 6, 447–476 <a href="https://doi.org/10.1146/annurev-control-071822-095355" target="_blank" rel="noopener" aria-label="DOI for How the CYBATHLON Competition Has Advanced Assistive Technologies">DOI ↗</a></p>
+      </div>
+    </li>
+  </ul>
   <h4 class="pub-category">Conference Proceedings</h4>
-  <ol class="citation-list">
-    <li>Tan KZ, Yong ZY, Friganovic K, <strong>Kim YK</strong>, Singh NB. From Laboratory to Real World Gait: Leveraging Progressive Transfer Learning for Accurate and Reliable Event Detection. Proceedings of the 17th ACM International Conference on Bioinformatics, Computational Biology and Health Informatics. 2026, article 144, pp. 1–2. <a href="https://doi.org/10.1145/3807503.3820585">10.1145/3807503.3820585</a></li>
-  </ol>
+  <ul class="pub-list" role="list">
+    <li class="pub">
+      <time class="year" datetime="2026">2026</time>
+      <div class="body">
+        <p class="title">From Laboratory to Real World Gait: Leveraging Progressive Transfer Learning for Accurate and Reliable Event Detection</p>
+        <p class="authors">K. Z. Tan, Z. Y. Yong, K. Friganović, <strong class="me">Y. K. Kim</strong>, N. B. Singh</p>
+        <p class="venue">Proceedings of the 17th ACM International Conference on Bioinformatics, Computational Biology and Health Informatics, article 144, pp. 1–2 <a href="https://doi.org/10.1145/3807503.3820585" target="_blank" rel="noopener" aria-label="DOI for From Laboratory to Real World Gait: Leveraging Progressive Transfer Learning for Accurate and Reliable Event Detection">DOI ↗</a></p>
+      </div>
+    </li>
+  </ul>
   <h4 class="pub-category">Preprints</h4>
-  <ol class="citation-list">
-    <li>Tan KZ, <strong>Kim YK</strong>, Goh K, Pai SGS, Liu YX, Tan KY, Koh VJW, Malhotra R, Chan AWM, Matchar D, Lamoureux E, Gupta P, Gwerder M, Ravi DK, Frautschi A, Taylor WR, Singh NB. Shorter steps rather than slower stepping: decomposing the ecological gap between clinical and home gait speed in older adults. medRxiv. 2026. <a href="https://doi.org/10.64898/2026.08.05.26359638">10.64898/2026.08.05.26359638</a></li>
-    <li>Tan KZ, Pai SGS, <strong>Kim YK</strong>, Frautschi A, Gwerder M, Tan KY, Koh VJW, Ravi DK, Taylor WR, Malhotra R, Chan AWM, Matchar DB, Singh NB. Is Lower Limb Movement Enough? Quantifying Overground Arm Swing Kinematics and Coordination to Assess Ageing Decline in Older Adults. medRxiv. 2026. <a href="https://doi.org/10.64898/2026.08.03.26359452">10.64898/2026.08.03.26359452</a></li>
-    <li>Tan KZ, Friganović K, <strong>Kim YK</strong>, Frautschi A, Gwerder M, Tan KY, Koh VJW, Malhotra R, Chan AWM, Matchar DB, Singh NB. Walking in the Free World: Establishing Normative Trajectories for Ecological Assessment of Robust Gait Variability with Age. medRxiv. 2026. <a href="https://doi.org/10.64898/2026.03.06.26347806">10.64898/2026.03.06.26347806</a></li>
-    <li>Fahimi P, <strong>Kim YK</strong>, Gwerder M, Frautschi A, Singh NB. Footprints of Hearing Loss: Leveraging Gait and Machine Learning for Detection. TechRxiv. 2024. <a href="https://doi.org/10.36227/techrxiv.171466563.32655076/v1">10.36227/techrxiv.171466563.32655076/v1</a></li>
-  </ol>
+  <ul class="pub-list" role="list">
+    <li class="pub">
+      <time class="year" datetime="2026">2026</time>
+      <div class="body">
+        <p class="title">Shorter steps rather than slower stepping: decomposing the ecological gap between clinical and home gait speed in older adults</p>
+        <p class="authors">K. Z. Tan, <strong class="me">Y. K. Kim</strong>, K. Goh, S. G. S. Pai, Y.-X. Liu, K. Y. Tan, V. J. W. Koh, R. Malhotra, A. W.-M. Chan, D. Matchar, E. Lamoureux, P. Gupta, M. Gwerder, D. K. Ravi, A. Frautschi, W. R. Taylor, N. B. Singh</p>
+        <p class="venue">medRxiv <a href="https://doi.org/10.64898/2026.08.05.26359638" target="_blank" rel="noopener" aria-label="DOI for Shorter steps rather than slower stepping: decomposing the ecological gap between clinical and home gait speed in older adults">DOI ↗</a></p>
+      </div>
+    </li>
+    <li class="pub">
+      <time class="year" datetime="2026">2026</time>
+      <div class="body">
+        <p class="title">Is Lower Limb Movement Enough? Quantifying Overground Arm Swing Kinematics and Coordination to Assess Ageing Decline in Older Adults</p>
+        <p class="authors">K. Z. Tan, S. G. S. Pai, <strong class="me">Y. K. Kim</strong>, A. Frautschi, M. Gwerder, K. Y. Tan, V. J. W. Koh, D. K. Ravi, W. R. Taylor, R. Malhotra, A. W.-M. Chan, D. B. Matchar, N. B. Singh</p>
+        <p class="venue">medRxiv <a href="https://doi.org/10.64898/2026.08.03.26359452" target="_blank" rel="noopener" aria-label="DOI for Is Lower Limb Movement Enough? Quantifying Overground Arm Swing Kinematics and Coordination to Assess Ageing Decline in Older Adults">DOI ↗</a></p>
+      </div>
+    </li>
+    <li class="pub">
+      <time class="year" datetime="2026">2026</time>
+      <div class="body">
+        <p class="title">Walking in the Free World: Establishing Normative Trajectories for Ecological Assessment of Robust Gait Variability with Age</p>
+        <p class="authors">K. Z. Tan, K. Friganović, <strong class="me">Y. K. Kim</strong>, A. Frautschi, M. Gwerder, K. Y. Tan, V. J. W. Koh, R. Malhotra, A. W.-M. Chan, D. B. Matchar, N. B. Singh</p>
+        <p class="venue">medRxiv <a href="https://doi.org/10.64898/2026.03.06.26347806" target="_blank" rel="noopener" aria-label="DOI for Walking in the Free World: Establishing Normative Trajectories for Ecological Assessment of Robust Gait Variability with Age">DOI ↗</a></p>
+      </div>
+    </li>
+    <li class="pub">
+      <time class="year" datetime="2024">2024</time>
+      <div class="body">
+        <p class="title">Footprints of Hearing Loss: Leveraging Gait and Machine Learning for Detection</p>
+        <p class="authors">P. Fahimi, <strong class="me">Y. K. Kim</strong>, M. Gwerder, A. Frautschi, N. B. Singh</p>
+        <p class="venue">TechRxiv <a href="https://doi.org/10.36227/techrxiv.171466563.32655076/v1" target="_blank" rel="noopener" aria-label="DOI for Footprints of Hearing Loss: Leveraging Gait and Machine Learning for Detection">DOI ↗</a></p>
+      </div>
+    </li>
+  </ul>
 </section>
 
 <section id="conferences">
